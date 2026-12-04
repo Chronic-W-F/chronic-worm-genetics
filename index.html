@@ -159,6 +159,22 @@ h2 {
   background: #111;
 }
 
+.lineage-art {
+  margin-top: 10px;
+}
+
+.lineage-art summary {
+  color: #88ff88;
+  cursor: pointer;
+}
+
+.lineage-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+}
+
 .code {
   font-size: 0.85rem;
   color: #39ff14;
@@ -451,6 +467,13 @@ if (typeof strains === "undefined") {
       `
       : "";
 
+    const lineageArt = strain.lineageImage
+      ? `<details class="lineage-art">
+          <summary>View lineage artwork</summary>
+          <img src="/images/${strain.lineageImage}" alt="${strain.lineageAlt}" width="1254" height="1254" loading="lazy">
+        </details>`
+      : "";
+
     const card = `
       <div class="card">
 
@@ -462,9 +485,10 @@ if (typeof strains === "undefined") {
 
         <div class="meta">
           ${strain.pack} • ${strain.type}<br>
-          ${strain.description}<br>
-          THC: ${strain.thc}
+          ${strain.description}${strain.thc ? `<br>THC: ${strain.thc}` : ""}
         </div>
+
+        ${lineageArt}
 
         <br>
 
